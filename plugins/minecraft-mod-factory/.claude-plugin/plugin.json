@@ -1,1 +1,21 @@
-{"author":{"name":"Aurélio de Lara Silva"},"description":"AI Minecraft mod factory: describe a mod, get a Bedrock .mcaddon or Java Fabric/NeoForge project with animations, particles, powers, items, mobs and VFX.","keywords":["minecraft","bedrock","addon","mcaddon","fabric","neoforge","modding","particles","animations","vfx"],"license":"MIT","name":"minecraft-mod-factory","version":"1.0.0"}
+{
+  "author": {
+    "name": "Aur\u00e9lio de Lara Silva"
+  },
+  "description": "AI Minecraft mod factory: describe a mod, get BOTH a Bedrock .mcaddon (phone) and a Java Fabric/NeoForge project (PC), with animations, particles, powers, items, mobs and cinematic VFX. 25 skills, 100 specialist agents.",
+  "keywords": [
+    "minecraft",
+    "bedrock",
+    "addon",
+    "mcaddon",
+    "fabric",
+    "neoforge",
+    "modding",
+    "particles",
+    "animations",
+    "vfx"
+  ],
+  "license": "MIT",
+  "name": "minecraft-mod-factory",
+  "version": "2.0.0"
+}
