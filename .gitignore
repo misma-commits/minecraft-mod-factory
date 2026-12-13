@@ -1,0 +1,20 @@
+# Generated mods and build output
+*.mcaddon
+*.mcpack
+*.jar
+build/
+dist/
+out/
+.gradle/
+run/
+
+# Dependencies / caches
+node_modules/
+__pycache__/
+*.pyc
+
+# Local sync metadata and secrets
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
+.env
+*.keystore
