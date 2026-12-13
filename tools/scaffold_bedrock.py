@@ -6,6 +6,13 @@ animations, a custom particle burst per item, generated PNG textures, and a
 Script API ability system (use = cast, sneak+use = cycle Normal1/Normal2/
 Ultimate, actionbar feedback, chat-command fallback).
 
+With --mobs it also generates creatures the factory way (see
+docs/3d-models-images-and-spawn-eggs.md): behavior entity (spawnable),
+client entity with spawn egg colors, multi-bone shaped 3D geometry (body,
+head with snout/ears, jointed legs, segmented tail, dorsal fins), painted
+entity texture, spawn egg PNG, idle/walk/attack animations and lang. The
+rig is a starting skeleton: reshape it to the generated concept image.
+
 Example:
   python3 tools/scaffold_bedrock.py --name "Black Clover Grimoires" \
     --namespace bcg --items demon_slayer,wind_grimoire,dark_grimoire \
@@ -74,6 +81,138 @@ def pack_icon():
             return (255, 255, 255, 255)
         return (int(r * 255), int(g * 255), int(b * 255), 255)
     return png(128, 128, px)
+
+
+def hex_color(color):
+    return "#%02X%02X%02X" % color
+
+
+def mob_texture(color, accent):
+    """Painted 128x128 entity texture: shaded body, markings, face zone."""
+    def px(x, y):
+        shade = 1.0 - (y / 128) * 0.45
+        base = tuple(int(c * shade) for c in color)
+        if (x + y) % 24 < 5 or (((x // 10) + (y // 10)) % 5 == 0
+                                and (x % 10) in (4, 5) and (y % 10) in (4, 5)):
+            base = tuple(int(c * shade) for c in accent)
+        if 88 <= y < 104:
+            base = tuple(min(255, int(c * 1.35)) for c in base)
+        if 7 <= x < 15 and 7 <= y < 14:
+            if (x, y) in {(8, 9), (9, 9), (12, 9), (13, 9)}:
+                return (20, 16, 24, 255)
+            if (x, y) in {(8, 8), (12, 8)}:
+                return (255, 255, 255, 255)
+            if y == 12 and 9 <= x <= 12:
+                return (40, 24, 28, 255)
+        return (*base, 255)
+    return png(128, 128, px)
+
+
+def spawn_egg_texture(color, accent):
+    """64x64 spawn egg image: egg silhouette, base color, accent spots."""
+    def px(x, y):
+        cx, cy, ry = 32, 34, 26
+        taper = 1.0 - max(0, (cy - y)) / 90.0
+        rx = 19 * taper
+        if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 > 1.0:
+            return (0, 0, 0, 0)
+        shade = 0.65 + 0.5 * max(0.0, 1.0 - abs(x - 22) / 26.0)
+        base = tuple(min(255, int(c * shade)) for c in color)
+        spots = [(24, 22, 5), (40, 30, 6), (28, 42, 7),
+                 (43, 47, 4), (20, 50, 4), (36, 16, 3)]
+        for sx, sy, sr in spots:
+            if (x - sx) ** 2 + (y - sy) ** 2 <= sr * sr:
+                base = tuple(min(255, int(c * shade)) for c in accent)
+        if (x - 23) ** 2 + (y - 20) ** 2 <= 12:
+            return (255, 255, 255, 255)
+        return (*base, 255)
+    return png(64, 64, px)
+
+
+def mob_geometry(ns, mob):
+    """Multi-bone shaped creature rig: body/head/ears/jointed legs/tail/fins."""
+    def cube(origin, size, uv, rotation=None, pivot=None):
+        c = {"origin": origin, "size": size, "uv": uv}
+        if rotation:
+            c["rotation"] = rotation
+            c["pivot"] = pivot
+        return c
+    legs = []
+    for name, x, z in (("leg_fl", -4, -6), ("leg_fr", 4, -6),
+                       ("leg_bl", -4, 6), ("leg_br", 4, 6)):
+        legs.append({"name": name, "parent": "body", "pivot": [x, 10, z],
+                     "cubes": [
+                         cube([x - 1.5, 5, z - 1.5], [3, 5, 3], [64, 0]),
+                         cube([x - 1, 1, z - 1], [2, 4, 2], [80, 0]),
+                         cube([x - 1.5, 0, z - 2.5], [3, 1.5, 4], [96, 0])]})
+    bones = [
+        {"name": "root", "pivot": [0, 0, 0]},
+        {"name": "body", "parent": "root", "pivot": [0, 12, 0], "cubes": [
+            cube([-5, 10, -8], [10, 8, 16], [0, 32]),
+            cube([-4, 11, -11], [8, 7, 4], [48, 32]),
+            cube([-4, 10.5, 7], [8, 7, 3], [80, 32]),
+            cube([-0.5, 18, -6], [1, 4, 3], [0, 64], [-18, 0, 0], [0, 18, -4.5]),
+            cube([-0.5, 18.5, -1], [1, 4.5, 3], [8, 64], [-18, 0, 0], [0, 18.5, 0.5]),
+            cube([-0.5, 18, 4], [1, 4, 3], [16, 64], [-18, 0, 0], [0, 18, 5.5]),
+        ]},
+        {"name": "head", "parent": "body", "pivot": [0, 16, -11], "cubes": [
+            cube([-4, 13, -17], [8, 7, 7], [0, 0]),
+            cube([-2.5, 13, -20], [5, 4, 3], [32, 0]),
+            cube([-2, 11.5, -19.5], [4, 2, 3], [48, 0]),
+            cube([-1, 16.5, -20.5], [2, 1.5, 1], [64, 16]),
+            cube([-5, 19, -15], [2, 5, 2], [80, 16], [0, 0, 18], [-4, 19, -14]),
+            cube([3, 19, -15], [2, 5, 2], [88, 16], [0, 0, -18], [4, 19, -14]),
+            cube([-4.5, 18, -17.5], [3, 1.5, 1], [96, 16]),
+            cube([1.5, 18, -17.5], [3, 1.5, 1], [104, 16]),
+        ]},
+        *legs,
+        {"name": "tail", "parent": "body", "pivot": [0, 15, 9], "cubes": [
+            cube([-1.5, 13.5, 9], [3, 3, 5], [0, 80]),
+            cube([-1, 15, 13], [2, 2.5, 5], [16, 80], [-22, 0, 0], [0, 15, 13]),
+            cube([-0.5, 18, 16], [1, 5, 4], [32, 80], [-30, 0, 0], [0, 18, 16]),
+        ]},
+    ]
+    return {"format_version": "1.12.0", "minecraft:geometry": [{
+        "description": {"identifier": f"geometry.{ns}_{mob}",
+                        "texture_width": 128, "texture_height": 128,
+                        "visible_bounds_width": 4,
+                        "visible_bounds_height": 3.5,
+                        "visible_bounds_offset": [0, 1.2, 0]},
+        "bones": bones}]}
+
+
+def mob_animations(ns, mob):
+    swing = {"0.0": [28, 0, 0], "0.25": [0, 0, 0],
+             "0.5": [-28, 0, 0], "0.75": [0, 0, 0], "1.0": [28, 0, 0]}
+    swing_b = {"0.0": [-28, 0, 0], "0.25": [0, 0, 0],
+               "0.5": [28, 0, 0], "0.75": [0, 0, 0], "1.0": [-28, 0, 0]}
+    return {"format_version": "1.10.0", "animations": {
+        f"animation.{ns}_{mob}.idle": {
+            "loop": True, "animation_length": 2.4, "bones": {
+                "body": {"position": {"0.0": [0, 0, 0], "1.2": [0, 0.35, 0],
+                                      "2.4": [0, 0, 0]}},
+                "head": {"rotation": {"0.0": [0, -6, 0], "1.2": [2, 6, 0],
+                                      "2.4": [0, -6, 0]}},
+                "tail": {"rotation": {"0.0": [0, -10, 0], "1.2": [0, 10, 0],
+                                      "2.4": [0, -10, 0]}}}},
+        f"animation.{ns}_{mob}.walk": {
+            "loop": True, "animation_length": 1.0, "bones": {
+                "leg_fl": {"rotation": swing}, "leg_br": {"rotation": swing},
+                "leg_fr": {"rotation": swing_b}, "leg_bl": {"rotation": swing_b},
+                "body": {"position": {"0.0": [0, 0, 0], "0.25": [0, 0.5, 0],
+                                      "0.5": [0, 0, 0], "0.75": [0, 0.5, 0],
+                                      "1.0": [0, 0, 0]}},
+                "tail": {"rotation": {"0.0": [0, -14, 0], "0.5": [0, 14, 0],
+                                      "1.0": [0, -14, 0]}}}},
+        f"animation.{ns}_{mob}.attack": {
+            "loop": False, "animation_length": 0.6, "bones": {
+                "head": {"rotation": {"0.0": [0, 0, 0], "0.2": [-24, 0, 0],
+                                      "0.38": [18, 0, 0], "0.6": [0, 0, 0]},
+                         "position": {"0.0": [0, 0, 0],
+                                      "0.38": [0, -0.5, -2.5],
+                                      "0.6": [0, 0, 0]}},
+                "body": {"rotation": {"0.0": [0, 0, 0], "0.2": [6, 0, 0],
+                                      "0.6": [0, 0, 0]}}}}}}
 
 
 def write(path, content):
@@ -191,11 +330,15 @@ def main():
     ap.add_argument("--namespace", required=True)
     ap.add_argument("--items", default="power_blade",
                     help="comma-separated item ids (snake_case)")
+    ap.add_argument("--mobs", default="",
+                    help="comma-separated mob ids (snake_case); each gets a "
+                         "3D model, painted texture, animations, spawn egg")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
     ns = slug(args.namespace)
     items = [slug(i) for i in args.items.split(",") if i.strip()]
+    mobs = [slug(m) for m in args.mobs.split(",") if m.strip()]
     if not items:
         sys.exit("error: at least one item is required")
     out = Path(args.out)
@@ -324,9 +467,74 @@ def main():
         write(rp / "textures" / "items" / f"{item}.png", item_texture(color))
         write(rp / "textures" / "entity" / f"{item}.png", entity_texture(color))
 
+
+    for midx, mob in enumerate(mobs):
+        color, accent = palette(midx + 3), palette(midx + 7)
+        pretty = mob.replace("_", " ").title()
+        lang.append(f"entity.{ns}:{mob}.name={pretty}")
+        lang.append(f"item.spawn_egg.entity.{ns}:{mob}.name={pretty} Spawn Egg")
+        lang.append(f"item.{ns}:{mob}_spawn_egg={pretty} Spawn Egg")
+        icon_map[f"{ns}_{mob}_spawn_egg"] = {
+            "textures": f"textures/items/{mob}_spawn_egg"}
+        write(bp / "entities" / f"{mob}.json", {
+            "format_version": "1.16.0",
+            "minecraft:entity": {
+                "description": {"identifier": f"{ns}:{mob}",
+                                "is_spawnable": True,
+                                "is_summonable": True,
+                                "is_experimental": False},
+                "components": {
+                    "minecraft:type_family": {"family": [mob, "monster"]},
+                    "minecraft:health": {"value": 40, "max": 40},
+                    "minecraft:attack": {"damage": 6},
+                    "minecraft:movement": {"value": 0.28},
+                    "minecraft:navigation.walk": {
+                        "can_path_over_water": True, "avoid_water": True},
+                    "minecraft:movement.basic": {},
+                    "minecraft:jump.static": {},
+                    "minecraft:physics": {},
+                    "minecraft:collision_box": {"width": 0.9, "height": 1.4},
+                    "minecraft:behavior.melee_attack": {
+                        "priority": 3, "speed_multiplier": 1.2},
+                    "minecraft:behavior.random_stroll": {"priority": 6},
+                    "minecraft:behavior.look_at_player": {
+                        "priority": 7, "look_distance": 8},
+                    "minecraft:behavior.random_look_around": {"priority": 8},
+                    "minecraft:behavior.hurt_by_target": {"priority": 2}}}})
+        write(rp / "entity" / f"{mob}.entity.json", {
+            "format_version": "1.10.0",
+            "minecraft:client_entity": {
+                "description": {
+                    "identifier": f"{ns}:{mob}",
+                    "materials": {"default": "entity_alphatest"},
+                    "textures": {"default": f"textures/entity/{mob}"},
+                    "geometry": {"default": f"geometry.{ns}_{mob}"},
+                    "animations": {
+                        "idle": f"animation.{ns}_{mob}.idle",
+                        "walk": f"animation.{ns}_{mob}.walk",
+                        "attack": f"animation.{ns}_{mob}.attack"},
+                    "scripts": {"animate": [
+                        "idle",
+                        {"walk": "query.modified_move_speed > 0.1"}]},
+                    "spawn_egg": {"base_color": hex_color(color),
+                                  "overlay_color": hex_color(accent)},
+                    "render_controllers": [f"controller.render.{ns}_mob"]}}})
+        write(rp / "models" / "entity" / f"{mob}.geo.json",
+              mob_geometry(ns, mob))
+        write(rp / "animations" / f"{mob}.animation.json",
+              mob_animations(ns, mob))
+        write(rp / "textures" / "entity" / f"{mob}.png",
+              mob_texture(color, accent))
+        write(rp / "textures" / "items" / f"{mob}_spawn_egg.png",
+              spawn_egg_texture(color, accent))
+
     write(rp / "render_controllers" / f"{ns}.json", {
         "format_version": "1.10.0",
         "render_controllers": {f"controller.render.{ns}_item": {
+            "geometry": "Geometry.default",
+            "materials": [{"*": "Material.default"}],
+            "textures": ["Texture.default"]},
+            f"controller.render.{ns}_mob": {
             "geometry": "Geometry.default",
             "materials": [{"*": "Material.default"}],
             "textures": ["Texture.default"]}}})
@@ -338,7 +546,8 @@ def main():
           MAIN_JS.replace("__NAME__", args.name).replace("__NS__", ns)
                  .replace("__ITEMS_JSON__", json.dumps(item_cfg, indent=2)))
     write(bp / "functions" / ns / "give_all.mcfunction",
-          "".join(f"give @s {ns}:{i}\n" for i in items))
+          "".join(f"give @s {ns}:{i}\n" for i in items)
+          + "".join(f"give @s {ns}:{m}_spawn_egg\n" for m in mobs))
     for q in ("low", "medium", "high", "ultra"):
         write(bp / "functions" / ns / f"quality_{q}.mcfunction",
               f'tellraw @s {{"rawtext":[{{"text":"§e{args.name}§r quality: {q}"}}]}}\n')
@@ -348,7 +557,9 @@ def main():
           f"on a world (cheats on for commands).\nControls: use item = cast · "
           f"sneak+use = cycle Normal 1/Normal 2/Ultimate · chat `!{ns} give`, "
           f"`!{ns} help`, `!n1` `!n2` `!ult`.\nItems: "
-          + ", ".join(f"`{ns}:{i}`" for i in items) + "\n")
+          + ", ".join(f"`{ns}:{i}`" for i in items) + "\n"
+          + ("Mobs (spawn eggs included): "
+             + ", ".join(f"`{ns}:{m}`" for m in mobs) + "\n" if mobs else ""))
 
     mcaddon = out / f"{slug(args.name)}.mcaddon"
     with zipfile.ZipFile(mcaddon, "w", zipfile.ZIP_DEFLATED) as z:
@@ -356,7 +567,8 @@ def main():
             for f in sorted(pack.rglob("*")):
                 if f.is_file():
                     z.write(f, f.relative_to(out))
-    print(f"OK  {args.name}: {len(items)} item(s), BP={bp} RP={rp}")
+    print(f"OK  {args.name}: {len(items)} item(s), {len(mobs)} mob(s) "
+          f"with 3D model + spawn egg, BP={bp} RP={rp}")
     print(f"OK  package: {mcaddon} ({mcaddon.stat().st_size} bytes)")
 
 

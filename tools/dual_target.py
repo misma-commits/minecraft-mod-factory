@@ -30,19 +30,26 @@ def main():
     ap.add_argument("--name", required=True)
     ap.add_argument("--namespace", required=True)
     ap.add_argument("--items", default="power_blade")
+    ap.add_argument("--mobs", default="", help="comma-separated mob ids")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
     out = Path(args.out)
     items = [i.strip() for i in args.items.split(",") if i.strip()]
 
     run("scaffold_bedrock.py", "--name", args.name, "--namespace",
-        args.namespace, "--items", args.items, "--out", str(out / "bedrock-phone"))
+        args.namespace, "--items", args.items, "--mobs", args.mobs,
+        "--out", str(out / "bedrock-phone"))
     run("validate_bedrock.py", str(out / "bedrock-phone"))
     for loader in ("fabric", "neoforge"):
         run("scaffold_java.py", "--name", args.name, "--modid",
             args.namespace, "--loader", loader, "--items", args.items,
             "--out", str(out / f"java-pc-{loader}"))
 
+    mobs = [m.strip() for m in args.mobs.split(",") if m.strip()]
+    mob_rows = "\n".join(
+        f"| {m} | mob + 3D model + texture + animations + spawn egg "
+        f"| entity + model + texture + spawn egg item (agent implements) "
+        f"| same concept image both sides |" for m in mobs)
     rows = "\n".join(
         f"| {i} | item + attachable + animations + particles + abilities "
         f"| item + model + lang (abilities: agent implements) | same spec |"
@@ -52,7 +59,8 @@ def main():
         "One spec, two builds. Phone and PC are equals; any gap is written "
         "here, never hidden.\n\n"
         "| Content | Bedrock (phone) | Java (PC) | Notes |\n"
-        "|---|---|---|---|\n" + rows + "\n\n"
+        "|---|---|---|---|\n" + rows
+        + ("\n" + mob_rows if mob_rows else "") + "\n\n"
         "Controls: Bedrock use = cast, sneak+use = cycle Normal 1/2/Ultimate. "
         "Java keybinds R/F/V (agent wires packets + HUD).\n"
         "VFX: same identity both sides, counts scaled to device budget.\n",
