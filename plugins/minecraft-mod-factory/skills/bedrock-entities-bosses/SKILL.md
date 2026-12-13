@@ -24,3 +24,14 @@ Read the repository AGENTS.md first. This skill is one of 25; combine it with th
 ## Validate
 
 Run the repo validator/build for the target platform, check every reference resolves, and ship an in-game test checklist. Never claim in-game testing you did not run.
+
+## Model, image and spawn egg (mandatory)
+
+Follow docs/3d-models-images-and-spawn-eggs.md. Every entity starts from a
+generated concept image (reference sheet), gets a multi-bone shaped 3D
+geometry (minimum 6 bones / 12 cubes, validator-enforced), a painted
+texture, idle/walk/attack animations, and a spawn egg: client entity
+spawn_egg base/overlay colors matching a painted egg PNG registered in
+item_texture.json, is_spawnable true, lang for mob + egg. Boxy placeholder
+mobs are rejected and redone. tools/scaffold_bedrock.py --mobs generates
+this whole chain as a starting rig to reshape to the concept image.
