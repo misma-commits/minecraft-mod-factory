@@ -1,0 +1,1 @@
+{"servers":{"minecraft-mod-factory":{"args":["mcp-server/server.mjs"],"command":"node","type":"stdio"}}}
