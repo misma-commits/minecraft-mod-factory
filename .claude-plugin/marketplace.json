@@ -1,0 +1,1 @@
+{"name":"minecraft-mod-factory","owner":{"name":"Aurélio de Lara Silva"},"plugins":[{"description":"Describe any Minecraft mod and your agent builds it: Bedrock .mcaddon or Java Fabric/NeoForge, with animations, particles, powers, items and mobs.","name":"minecraft-mod-factory","source":"./plugins/minecraft-mod-factory"}]}
