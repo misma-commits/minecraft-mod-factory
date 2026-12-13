@@ -1,0 +1,4 @@
+# Codex: AGENTS.md in the repo root is the playbook; this registers the MCP tools.
+[mcp_servers.minecraft-mod-factory]
+command = "node"
+args = ["mcp-server/server.mjs"]
