@@ -110,11 +110,15 @@ Copy, paste, adapt — full gallery in [examples/prompt-gallery.md](examples/pro
 
 - **`AGENTS.md`** — the master playbook every agent follows: intake, planning,
  quality gates, performance budgets, validation, honest limits.
-- **`plugins/minecraft-mod-factory/`** — Claude Code plugin with 5 skills
- (create-minecraft-mod, bedrock-addon, java-mod, animations-particles-vfx,
- mod-qa-validator) and 3 specialist agents (mod architect, VFX artist, QA lead).
+- **`plugins/minecraft-mod-factory/`** — Claude Code plugin with **25 skills**
+  and **100 specialist agents** (direction/design, Bedrock phone team, Java PC
+  team, art/animation/VFX, gameplay systems, QA/performance/release). The lead
+  agent activates the specialists a mod needs, in parallel, with review gates.
+  Full lists: [docs/skills-index.md](docs/skills-index.md) and
+  [docs/agents-roster.md](docs/agents-roster.md).
 - **`mcp-server/`** — zero-dependency MCP server: `plan_mod`,
- `scaffold_bedrock`, `scaffold_java`, `validate_bedrock`, `list_skills`.
+ `scaffold_bedrock`, `scaffold_java`, `scaffold_dual`, `validate_bedrock`,
+  `list_skills`.
 - **`tools/`** — standalone Python generators + validator (stdlib only).
 - **`docs/`** — install guides, Bedrock guide, Java guide, and a
  [VFX cookbook](docs/vfx-cookbook.md): auras, slash arcs, beams, summon
