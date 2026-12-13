@@ -24,6 +24,11 @@ No modding experience needed. No Java or JSON knowledge needed. Just describe it
 
 ## What it can build
 
+Every mod ships **both builds together**: the phone build (Bedrock
+`.mcaddon`) and the computer build (Java Fabric / NeoForge). The table below
+compares what each build uses under the hood — it is not a choice between
+phone or computer.
+
 | | Bedrock (`.mcaddon`) | Java (Fabric / NeoForge) |
 |---|---|---|
 | Custom items, weapons, armor | 3D attachables | models + textures |
@@ -33,8 +38,8 @@ No modding experience needed. No Java or JSON knowledge needed. Just describe it
 | Mobs & bosses | behavior + geometry + animations | entities + AI goals |
 | Blocks, ores, biomes | Yes | Yes |
 | HUD / actionbar systems | actionbar + forms | screens & overlays |
-| Works on phone | Yes | No (PC) |
-| Works on computer | Yes (Windows) | Yes |
+| Phone build included | Yes — install the `.mcaddon` | Phone players use the Bedrock build |
+| Computer build included | Yes — Bedrock on Windows | Yes — Java on computer |
 
 Every power ships with the full package: **cast animation, particle burst,
 trail, impact effect, sound hooks and a cinematic ultimate** — not just a
