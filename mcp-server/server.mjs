@@ -36,6 +36,11 @@ const TOOLS = [
       name: { type: "string" }, modid: { type: "string" },
       loader: { type: "string", enum: ["fabric", "neoforge"] },
       items: { type: "string" }, out: { type: "string" } } } },
+  { name: "scaffold_dual",
+    description: "Generate BOTH builds from one spec: Bedrock .mcaddon (phone) + Java Fabric and NeoForge projects (PC), plus a parity report.",
+    inputSchema: { type: "object", required: ["name", "namespace", "out"], properties: {
+      name: { type: "string" }, namespace: { type: "string" },
+      items: { type: "string" }, out: { type: "string" } } } },
   { name: "validate_bedrock",
     description: "Validate a Bedrock addon directory or .mcaddon (JSON + reference chain).",
     inputSchema: { type: "object", required: ["path"], properties: {
@@ -63,9 +68,10 @@ function frontmatter(path) {
 async function callTool(name, a = {}) {
   switch (name) {
     case "factory_info":
-      return "Minecraft Mod Factory: describe any mod, your agent builds it. " +
-        "Bedrock .mcaddon (mobile/console/Windows, Script API, touch controls) " +
-        "or Java Fabric/NeoForge project. Every power ships with cast animation, " +
+      return "Minecraft Mod Factory: describe any mod, your agent builds it for " +
+        "phone AND computer: Bedrock .mcaddon (mobile/console/Windows) plus " +
+        "Java Fabric/NeoForge project, one spec, feature parity. " +
+        "25 skills, 100 specialist agents. Every power ships with cast animation, " +
         "particles, trail/aura, impact and a 3-phase cinematic ultimate. " +
         "Read AGENTS.md in the repo root, then plan_mod -> scaffold -> build -> validate.";
     case "list_skills": {
@@ -109,6 +115,10 @@ async function callTool(name, a = {}) {
       return runPython("scaffold_java.py",
         ["--name", a.name, "--modid", a.modid, "--loader", a.loader,
          "--items", a.items || "power_blade", "--out", a.out]);
+    case "scaffold_dual":
+      return runPython("dual_target.py",
+        ["--name", a.name, "--namespace", a.namespace,
+         "--items", a.items || "power_blade", "--out", a.out]);
     case "validate_bedrock":
       return runPython("validate_bedrock.py", [a.path]);
     default:
@@ -130,7 +140,7 @@ rl.on("line", async (line) => {
     if (msg.method === "initialize") {
       reply({ protocolVersion: msg.params?.protocolVersion || "2024-11-05",
               capabilities: { tools: {} },
-              serverInfo: { name: "minecraft-mod-factory", version: "1.0.0" } });
+              serverInfo: { name: "minecraft-mod-factory", version: "2.0.0" } });
     } else if (msg.method === "tools/list") {
       reply({ tools: TOOLS });
     } else if (msg.method === "tools/call") {
