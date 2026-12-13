@@ -1,0 +1,11 @@
+---
+description: Minecraft Mod Factory — build Bedrock/Java mods from a description
+alwaysApply: true
+---
+
+Read and follow AGENTS.md in the repo root. When the user describes a
+Minecraft mod, plan it (Normal 1 / Normal 2 / Ultimate per power, VFX,
+performance budget), scaffold with tools/ or the MCP tools, build original
+assets, validate, and deliver the .mcaddon or Java project with install
+steps and an in-game test checklist. Never claim in-game testing you did
+not run.
