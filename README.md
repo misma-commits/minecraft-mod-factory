@@ -1,4 +1,4 @@
-# ⛏️ Minecraft Mod Factory
+# Minecraft Mod Factory
 
 ![Minecraft Mod Factory — cosmic boss, black hole and crystalline domain](assets/banner.jpg)
 
@@ -10,27 +10,31 @@ what you want:
 
 > *"Create a Black Clover mod with Asta's swords and every grimoire from
 > seasons 1 and 2 — Asta, both of Yuno's grimoires, Yami and the other
-> captains. Bedrock, for mobile."*
+> captains. For phone AND computer."*
 
 The agent plans the mod, scaffolds it, writes the code, designs the
 **animations, particles and VFX**, validates everything, and hands you a
-ready-to-install file: a `.mcaddon` for **Bedrock** (mobile, console, Windows)
-or a `.jar` project for **Java** (Fabric / NeoForge).
+ready-to-install files for **both platforms**: a `.mcaddon` for **Bedrock**
+(phone, console, Windows) AND a Java project (Fabric / NeoForge) for
+**computer** — one spec, two builds, feature parity. A mod that only works
+on one platform loses half its players, so dual-target is the default.
+See [docs/dual-target.md](docs/dual-target.md).
 
 No modding experience needed. No Java or JSON knowledge needed. Just describe it.
 
-## ✨ What it can build
+## What it can build
 
 | | Bedrock (`.mcaddon`) | Java (Fabric / NeoForge) |
 |---|---|---|
-| Custom items, weapons, armor | ✅ 3D attachables | ✅ models + textures |
-| Powers & abilities | ✅ Script API, touch-friendly | ✅ keybinds, networking |
-| Animations | ✅ entity/item animations + controllers | ✅ GeckoLib-style / vanilla |
-| Particles & VFX | ✅ custom particle effects | ✅ custom particle types |
-| Mobs & bosses | ✅ behavior + geometry + animations | ✅ entities + AI goals |
-| Blocks, ores, biomes | ✅ | ✅ |
-| HUD / actionbar systems | ✅ | ✅ screens & overlays |
-| Works on phone | ✅ | ❌ PC only |
+| Custom items, weapons, armor | 3D attachables | models + textures |
+| Powers & abilities | Script API, touch-friendly | keybinds, networking |
+| Animations | entity/item animations + controllers | GeckoLib-style / vanilla |
+| Particles & VFX | custom particle effects | custom particle types |
+| Mobs & bosses | behavior + geometry + animations | entities + AI goals |
+| Blocks, ores, biomes | Yes | Yes |
+| HUD / actionbar systems | actionbar + forms | screens & overlays |
+| Works on phone | Yes | No (PC) |
+| Works on computer | Yes (Windows) | Yes |
 
 Every power ships with the full package: **cast animation, particle burst,
 trail, impact effect, sound hooks and a cinematic ultimate** — not just a
@@ -43,7 +47,7 @@ black-hole events that pull the world in** — see the
 [cinematic spectacle standard](docs/cinematic-spectacle.md) and the
 [cosmic boss + domain example](examples/cosmic-boss-and-domain.md).
 
-## 🚀 Install
+## Install
 
 ### Claude Code (recommended)
 
@@ -71,79 +75,85 @@ Full per-agent instructions: [docs/install.md](docs/install.md)
 ```bash
 # Bedrock addon with 3 power items, ready to import on mobile
 python3 tools/scaffold_bedrock.py --name "Black Clover Grimoires" \
-  --namespace bcg --items demon_slayer,wind_grimoire,dark_grimoire \
-  --out ./black-clover
+ --namespace bcg --items demon_slayer,wind_grimoire,dark_grimoire \
+ --out ./black-clover
 
 # Java mod project (Fabric or NeoForge)
 python3 tools/scaffold_java.py --name "Black Clover Grimoires" \
-  --modid bcg --loader fabric --out ./black-clover-java
+ --modid bcg --loader fabric --out ./black-clover-java
+
+# BOTH platforms from one spec (phone + computer)
+python3 tools/dual_target.py --name "Black Clover Grimoires" \
+  --namespace bcg --items demon_slayer,wind_grimoire,dark_grimoire \
+  --out ./black-clover-dual
 
 # Validate any Bedrock addon before shipping
 python3 tools/validate_bedrock.py ./black-clover
 ```
 
-## 🪄 Example prompts
+## Example prompts
 
 Copy, paste, adapt — full gallery in [examples/prompt-gallery.md](examples/prompt-gallery.md):
 
 - *"A Black Clover mod: Asta's five swords, Yuno's wind and star grimoires,
-  Yami's dark magic, every captain's grimoire from seasons 1–2. Each grimoire
-  has 2 normal spells and 1 ultimate, with animations and particles."*
-  → worked example: [examples/black-clover-grimoires.md](examples/black-clover-grimoires.md)
+ Yami's dark magic, every captain's grimoire from seasons 1–2. Each grimoire
+ has 2 normal spells and 1 ultimate, with animations and particles."*
+ → worked example: [examples/black-clover-grimoires.md](examples/black-clover-grimoires.md)
 - *"A Solo Leveling mod: shadow extraction, arise, dagger skills, a monarch
-  transformation with a purple aura."*
+ transformation with a purple aura."*
 - *"Convert this Java mod .jar I uploaded into a Bedrock addon for my phone."*
 - *"A dragon boss with 3 phases, fire breath particles and a custom arena."*
 - *"Make Minecraft look like a shader pack: glowing ores, fireflies, aurora,
-  falling leaves, boat wakes — Bedrock, optimized for a mid-range phone."*
+ falling leaves, boat wakes — Bedrock, optimized for a mid-range phone."*
 
-## 🧰 What's inside
+## What's inside
 
 - **`AGENTS.md`** — the master playbook every agent follows: intake, planning,
-  quality gates, performance budgets, validation, honest limits.
+ quality gates, performance budgets, validation, honest limits.
 - **`plugins/minecraft-mod-factory/`** — Claude Code plugin with 5 skills
-  (create-minecraft-mod, bedrock-addon, java-mod, animations-particles-vfx,
-  mod-qa-validator) and 3 specialist agents (mod architect, VFX artist, QA lead).
+ (create-minecraft-mod, bedrock-addon, java-mod, animations-particles-vfx,
+ mod-qa-validator) and 3 specialist agents (mod architect, VFX artist, QA lead).
 - **`mcp-server/`** — zero-dependency MCP server: `plan_mod`,
-  `scaffold_bedrock`, `scaffold_java`, `validate_bedrock`, `list_skills`.
+ `scaffold_bedrock`, `scaffold_java`, `validate_bedrock`, `list_skills`.
 - **`tools/`** — standalone Python generators + validator (stdlib only).
 - **`docs/`** — install guides, Bedrock guide, Java guide, and a
-  [VFX cookbook](docs/vfx-cookbook.md): auras, slash arcs, beams, summon
-  circles, transformations, domain-style ultimates, trails, impact bursts.
+ [VFX cookbook](docs/vfx-cookbook.md): auras, slash arcs, beams, summon
+ circles, transformations, domain-style ultimates, trails, impact bursts.
 - **`examples/`** — full mod specs you can hand to any agent.
 
-## 🎯 How it works
+## How it works
 
 1. **Describe** — one paragraph is enough. The agent asks only what matters:
-   Bedrock or Java, Minecraft version, device.
+ Bedrock or Java, Minecraft version, device.
 2. **Plan** — items, powers (Normal 1 / Normal 2 / Ultimate), animations,
-   particles, performance budget.
+ particles, performance budget.
 3. **Build** — scaffold + code + original textures/models generated for you.
 4. **Validate** — every JSON parsed, every reference checked, scripts syntax-checked.
 5. **Deliver** — `.mcaddon` you tap to import, or a Java project that builds
-   with `./gradlew build`. Plus a test checklist for in-game verification.
+ with `./gradlew build`. Plus a test checklist for in-game verification.
 
-## ⚠️ Honest limits
+## Honest limits
 
 - Bedrock on stock mobile cannot do true GLSL shaders, real reflections or
-  custom on-screen buttons without Beta APIs — the agent simulates with
-  particles, fog, PBR emissive textures and touch controls, and tells you so.
+ custom on-screen buttons without Beta APIs — the agent simulates with
+ particles, fog, PBR emissive textures and touch controls, and tells you so.
 - Fan mods (anime, games, movies) are built with **original assets only** —
-  no ripped textures, models or music. Unofficial fan projects; not affiliated
-  with Mojang, Microsoft or any anime studio.
+ no ripped textures, models or music. Unofficial fan projects; not affiliated
+ with Mojang, Microsoft or any anime studio.
 - Always test in-game: validation proves files are correct, not that a power
-  *feels* right. The agent ships a checklist for that.
+ *feels* right. The agent ships a checklist for that.
 
-## 🇧🇷 Resumo em português
+## Resumo em português
 
 Instala este repositório no teu agente de IA (Claude Code, Codex/ChatGPT,
 Cursor, VS Code e outros) e só descreve o mod que tu quer — tipo *"cria um mod
 de Black Clover com as espadas do Asta e todos os grimórios da 1ª e 2ª
 temporada"*. O agente planeja, cria os itens, poderes, animações e partículas,
-valida tudo e te entrega o arquivo pronto: `.mcaddon` pro Bedrock (celular) ou
-projeto Java (Fabric/NeoForge). Sem precisar saber programar.
+valida tudo e te entrega os arquivos prontos pros dois: `.mcaddon` pro Bedrock
+(celular) E projeto Java (Fabric/NeoForge) pro computador. São 25 skills e
+100 agentes especialistas trabalhando no teu mod. Sem precisar saber programar.
 
-## ⭐ Star this repo
+## Star this repo
 
 If your agent built you a mod you love, star the repo so more people find it —
 and open an issue with your prompt so it can join the gallery.

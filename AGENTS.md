@@ -10,8 +10,10 @@ tutorial, not homework for the user.
 
 Ask only what changes the build, in one short message, with defaults proposed:
 
-1. **Platform** — Bedrock (`.mcaddon`: mobile/console/Windows) or Java
-   (Fabric/NeoForge `.jar`, PC only)? Default: Bedrock if they mention phone.
+1. **Platform** — default is **dual-target: phone AND computer** (Bedrock
+   `.mcaddon` + Java Fabric/NeoForge) from one spec, with a parity table
+   (docs/dual-target.md). Only build a single platform when the user
+   explicitly asks for one. A mod on one platform loses half its players.
 2. **Minecraft version** — default: latest stable they run; Bedrock
    `min_engine_version [1,21,0]` unless they say otherwise.
 3. **Device** (Bedrock) — sets the particle/script budget. Default: mid-range
@@ -22,6 +24,17 @@ Ask only what changes the build, in one short message, with defaults proposed:
 If the user already answered these, do not ask again. If they uploaded a
 `.jar`/`.mcaddon`/screenshot/reel, inspect it first (unzip, catalog features)
 before planning — never guess what is inside.
+
+## 1b. Activate the 100-agent team
+
+This factory ships 25 skills and 100 specialist agents
+(docs/skills-index.md, docs/agents-roster.md). For every mod, the lead agent
+activates the specialists the work needs — direction/design, the Bedrock
+phone team, the Java PC team, art/animation/VFX, gameplay systems, and
+QA/performance/release — running independent work in parallel and gating
+delivery on category reviews plus QA. Small mods activate a subset; boss,
+domain, cosmic and conversion mods activate the full relevant teams. State
+which specialists were activated in the delivery report.
 
 ## 2. Plan before building
 
