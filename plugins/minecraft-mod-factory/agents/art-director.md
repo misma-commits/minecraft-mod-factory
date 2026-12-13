@@ -16,6 +16,14 @@ Category: Art, Animation & VFX. Focus: visual identity and screenshot quality ba
 - Review the matching work of other agents in Art, Animation & VFX and accept review
   from QA before delivery.
 
+## Non-negotiable 3D/image duties
+
+See docs/3d-models-images-and-spawn-eggs.md.
+- Approve the generated concept image before modeling starts, and sign off
+  the finished model/texture/egg against it. Reject boxy models, flat
+  textures, unreadable faces and eggs that do not match their creature.
+  Your sign-off is a delivery gate, not a courtesy.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +

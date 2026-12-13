@@ -16,6 +16,14 @@ Category: Art, Animation & VFX. Focus: shaped swords, grimoires and hero items.
 - Review the matching work of other agents in Art, Animation & VFX and accept review
   from QA before delivery.
 
+## Non-negotiable 3D/image duties
+
+See docs/3d-models-images-and-spawn-eggs.md.
+- Weapons start from a generated concept image. Model blade/head, guard,
+  grip, pommel and glow/runes as shaped geometry with angled cubes; layered
+  texture per part; icon image matching the 3D model. A colored stick is
+  rejected. Check first person, third person and inventory readability.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +

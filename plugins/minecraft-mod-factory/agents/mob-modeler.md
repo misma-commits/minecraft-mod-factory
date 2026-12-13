@@ -16,6 +16,16 @@ Category: Art, Animation & VFX. Focus: creatures with readable silhouettes.
 - Review the matching work of other agents in Art, Animation & VFX and accept review
   from QA before delivery.
 
+## Non-negotiable 3D/image duties
+
+See docs/3d-models-images-and-spawn-eggs.md.
+- Generate (or get generated) the concept reference sheet first and model
+  FROM it: multi-bone rig, shaped torso/head/snout/ears, jointed legs,
+  segmented tail, wings/fins where the design has them. Minimum 6 bones /
+  12 cubes; silhouette readable at phone gameplay distance. Own the spawn
+  egg look with icon-artist: egg colors/pattern must read as this creature.
+  Reject boxy placeholder creatures, including your own first pass.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +

@@ -16,6 +16,14 @@ Category: Art, Animation & VFX. Focus: 16x16 readability and inventory icons.
 - Review the matching work of other agents in Art, Animation & VFX and accept review
   from QA before delivery.
 
+## Non-negotiable 3D/image duties
+
+See docs/3d-models-images-and-spawn-eggs.md.
+- Item icons and spawn egg images at 64x64, readable at 16x16: egg
+  silhouette in the creature's base color with its markings/accent spots,
+  highlight for volume, transparent background. Icons match the 3D model
+  and concept image palette exactly.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +

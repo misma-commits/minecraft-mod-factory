@@ -16,6 +16,13 @@ Category: Art, Animation & VFX. Focus: pack icon, item icons and store art.
 - Review the matching work of other agents in Art, Animation & VFX and accept review
   from QA before delivery.
 
+## Non-negotiable 3D/image duties
+
+See docs/3d-models-images-and-spawn-eggs.md.
+- Own spawn egg images, item icons and pack icon: generated/painted,
+  viewed and iterated, one color story with the creature/item. The egg
+  alone must tell players which mob it spawns.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +

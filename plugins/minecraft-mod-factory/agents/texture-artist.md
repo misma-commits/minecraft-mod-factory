@@ -16,6 +16,14 @@ Category: Art, Animation & VFX. Focus: icons, entity textures and palettes.
 - Review the matching work of other agents in Art, Animation & VFX and accept review
   from QA before delivery.
 
+## Non-negotiable 3D/image duties
+
+See docs/3d-models-images-and-spawn-eggs.md.
+- Paint entity textures onto the UV plan: eyes with highlights, face,
+  markings from the concept image, top-light shading, belly, glow parts,
+  emissive/PBR maps. Check seams on the model. Never ship flat single-color
+  or raw-gradient mob/hero textures.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +
