@@ -59,6 +59,20 @@ For power-based mods use this structure per item/character:
   `docs/cinematic-spectacle.md` — cosmic scale, named phases, title cards,
   domain-style arena replacement, black-hole events, aftermath. Viral-mod
   energy, within the performance budget.
+- **Image first, then 3D model, then spawn egg** (docs/3d-models-images-and-spawn-eggs.md):
+  every mob/boss/character/hero item starts from a generated concept image
+  (reference sheet front/side/back + palette + head close-up) that the agent
+  actually looked at and approved. The 3D model is built FROM that image:
+  multi-bone rig (body, head with snout, jaw, ears/horns, jointed legs/arms,
+  segmented tail, wings/fins), shaped parts with angled cubes, minimum
+  6 bones / 12 cubes per mob, silhouette recognizable at gameplay distance.
+  Painted texture on planned UVs (face, eyes, markings, shading) — never a
+  flat color. Every mob also gets a **spawn egg with its own generated/
+  painted image** in the creature's colors and pattern (Bedrock spawn_egg
+  colors + egg PNG + is_spawnable; Java spawn egg item), and the egg is in
+  the test checklist. Boxy placeholder models are rejected in review and
+  redone; specialist sign-off: modeler, texture artist, icon artist,
+  animation director, art director, QA.
 - **Animations actually play**: verify animation names match controllers /
   attachables / code references. Dead animations are bugs.
 - **Original assets only.** Fan mods (anime/game/movie inspired) use original

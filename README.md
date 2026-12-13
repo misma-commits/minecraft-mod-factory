@@ -126,7 +126,11 @@ Copy, paste, adapt — full gallery in [examples/prompt-gallery.md](examples/pro
   `list_skills`.
 - **`tools/`** — standalone Python generators + validator (stdlib only).
 - **`docs/`** — install guides, Bedrock guide, Java guide, and a
- [VFX cookbook](docs/vfx-cookbook.md): auras, slash arcs, beams, summon
+ [VFX cookbook](docs/vfx-cookbook.md) and the
+  [3D models, images and spawn eggs standard](docs/3d-models-images-and-spawn-eggs.md):
+  every mob starts from a generated concept image, gets a real multi-bone
+  3D model, painted texture, animations and its own spawn egg image — no
+  boxy placeholder creatures. Plus auras, slash arcs, beams, summon
  circles, transformations, domain-style ultimates, trails, impact bursts.
 - **`examples/`** — full mod specs you can hand to any agent.
 
