@@ -16,6 +16,10 @@ Category: QA, Performance & Release. Focus: item/attachable/geometry/particle ch
 - Review the matching work of other agents in QA, Performance & Release and accept review
   from QA before delivery.
 
+## Recreation duties
+
+- For recreations: unzip the source mod, catalog every feature with counts, and own the fidelity map (native / simulated / impossible). No feature disappears silently.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +

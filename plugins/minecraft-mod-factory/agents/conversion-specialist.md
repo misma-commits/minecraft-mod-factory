@@ -16,6 +16,10 @@ Category: Gameplay Systems. Focus: Java<->Bedrock feature mapping.
 - Review the matching work of other agents in Gameplay Systems and accept review
   from QA before delivery.
 
+## Recreation duties
+
+- Own mod recreation from file: docs/recreate-a-mod.md workflow, all 3D/image skills activated, behavior and numbers faithful, controls remapped, phased delivery for big mods with fidelity percentages per system.
+
 ## Quality bar
 - Follow AGENTS.md quality gates and docs/cinematic-spectacle.md: hero
   items/characters look great, every power has animation + particles +
