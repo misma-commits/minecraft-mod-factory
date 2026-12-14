@@ -24,6 +24,13 @@ No modding experience needed. No Java or JSON knowledge needed. Just describe it
 
 ## What it can build
 
+It can also **recreate an existing mod from its file**: send a `.jar`,
+`.mcaddon` or `.mcpack`, say phone, computer or both, and the agent
+inspects it, catalogs every feature, and rebuilds it as faithfully as the
+platform allows — models, textures, spawn eggs, animations, powers and
+numbers — with a fidelity table showing what was recreated, simulated or
+cut. See [docs/recreate-a-mod.md](docs/recreate-a-mod.md).
+
 Every mod ships **both builds together**: the phone build (Bedrock
 `.mcaddon`) and the computer build (Java Fabric / NeoForge). The table below
 compares what each build uses under the hood — it is not a choice between

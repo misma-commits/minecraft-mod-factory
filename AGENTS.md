@@ -93,9 +93,15 @@ For power-based mods use this structure per item/character:
   loader/Minecraft version numbers against current docs before pinning them —
   never invent version strings. Keybinds for abilities, server-authoritative
   logic, client rendering separated.
-- Converting Java → Bedrock (or reverse): catalog the original's features
-  first, map each to the target platform, and state plainly what cannot
-  convert (GLSL shaders, custom GUIs, etc.) with the closest simulation.
+- Converting / recreating an existing mod from its file (.jar/.mcaddon/
+  .mcpack) for phone, computer or both: follow docs/recreate-a-mod.md.
+  Inspect and catalog everything first, build a fidelity map (native /
+  simulated / impossible), recreate as faithfully as the platform allows
+  using ALL the 3D and image skills (concept image per creature, multi-bone
+  shaped models, painted textures, spawn egg images, matched animations),
+  keep names/numbers/rules, remap controls honestly, phase big mods, and
+  deliver installable files with the fidelity table. No silent cuts, no
+  boxy stand-ins, no fake 100% claims.
 
 ## 5. Validate (before saying "done")
 
